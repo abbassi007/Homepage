@@ -1,1672 +1,643 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shahid's Homepage</title>
-
-  <!--
-    - favicon
-  -->
-  <link rel="shortcut icon" href="./assets/images/my-avatar.png" type="image/x-icon">
-
-  <!--
-    - custom css link
-  -->
-  <link rel="stylesheet" href="./assets/css/style.css">
-
-  <!--
-    - google font link
-  -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Shahid Abbas</title>
+  <meta name="description" content="Hi, I'm Shahid — a software engineer in Espoo who teaches machines to find hidden defects, and plays a lot of football and badminton.">
+  <link rel="icon" href="./assets/images/my-avatar.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F7FB;
+      --ink: #1C1F3B;
+      --soft: #5A5F7D;
+      --line: #E3E5EF;
+      --violet: #6C4DF6;
+      --coral: #FF5E7A;
+      --sun: #FFC23D;
+      --teal: #12B5A5;
+      --sky: #3A9BF5;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: var(--bg); color: var(--ink);
+      font-size: 1.0625rem; line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    h1, h2, h3 { font-family: "Bricolage Grotesque", sans-serif; line-height: 1.1; }
+    :focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 6px; }
+    .wrap { max-width: 72rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2.5rem); }
+
+    /* ---------- nav ---------- */
+    .nav { position: sticky; top: 0; z-index: 20; background: rgba(246, 247, 251, .85); backdrop-filter: blur(10px); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 4.25rem; }
+    .logo { font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 1.3rem; text-decoration: none; }
+    .logo span { color: var(--coral); }
+    .nav ul { display: flex; gap: .35rem; list-style: none; }
+    .nav ul a { text-decoration: none; font-weight: 500; font-size: .97rem; padding: .45rem .9rem; border-radius: 999px; color: var(--soft); transition: background .2s, color .2s; }
+    .nav ul a:hover { background: #fff; color: var(--ink); }
+    .nav .hi { background: var(--ink); color: #fff; }
+    .nav .hi:hover { background: var(--violet); color: #fff; }
+    .menu-toggle { display: none; }
+
+    /* ---------- hero ---------- */
+    .hero { padding: clamp(2.5rem, 7vw, 5.5rem) 0 clamp(3rem, 7vw, 5rem); }
+    .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+    .wave { display: inline-block; font-size: 1.1rem; font-weight: 500; color: var(--soft); margin-bottom: .9rem; }
+    .hero h1 { font-size: clamp(2.8rem, 7.5vw, 5.6rem); font-weight: 800; letter-spacing: -.03em; }
+    .hero h1 .name {
+      background: linear-gradient(100deg, var(--violet) 0%, var(--coral) 55%, var(--sun) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p.intro { margin-top: 1.4rem; font-size: clamp(1.1rem, 1.8vw, 1.3rem); color: var(--soft); max-width: 34rem; }
+    .hero p.intro strong { color: var(--ink); font-weight: 700; }
+    .chips { margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; }
+    .chip { display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .95rem; background: #fff; border-radius: 999px; font-size: .95rem; font-weight: 500; box-shadow: 0 1px 0 var(--line); }
+    .chip i { font-style: normal; }
+    .cta { margin-top: 2.1rem; display: flex; flex-wrap: wrap; gap: .8rem; }
+    .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .85rem 1.4rem; border-radius: 14px; font-weight: 700; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-main { background: var(--violet); color: #fff; box-shadow: 0 8px 20px -8px var(--violet); }
+    .btn-ghost { background: #fff; color: var(--ink); border: 2px solid var(--ink); }
+
+    .portrait { position: relative; justify-self: center; width: min(100%, 25rem); aspect-ratio: 1; }
+    .portrait .blob { position: absolute; border-radius: 50%; }
+    .portrait .b1 { inset: 4% 0 0 8%; background: var(--sun); border-radius: 46% 54% 40% 60% / 55% 45% 55% 45%; }
+    .portrait .b2 { width: 34%; height: 34%; right: -4%; top: -2%; background: var(--teal); }
+    .portrait .b3 { width: 22%; height: 22%; left: -2%; bottom: 6%; background: var(--coral); }
+    .portrait img { position: absolute; inset: 10% 6% 6% 14%; width: 80%; height: 84%; object-fit: cover; border-radius: 40% 60% 50% 50% / 50% 45% 55% 50%; border: 6px solid #fff; box-shadow: 0 25px 50px -20px rgba(28, 31, 59, .45); }
+    .portrait .sticker { position: absolute; left: -6%; top: 12%; background: #fff; padding: .55rem .85rem; border-radius: 14px; font-weight: 700; font-size: .9rem; box-shadow: 0 10px 25px -12px rgba(28,31,59,.35); transform: rotate(-6deg); }
+    .portrait .sticker.s2 { left: auto; right: -4%; top: auto; bottom: 10%; transform: rotate(5deg); }
+    @media (prefers-reduced-motion: no-preference) {
+      .portrait .b2 { animation: float 6s ease-in-out infinite; }
+      .portrait .b3 { animation: float 7s ease-in-out infinite reverse; }
+      @keyframes float { 50% { transform: translateY(-12px); } }
+    }
+
+    /* ---------- sections ---------- */
+    section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+    .head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 2.25rem; flex-wrap: wrap; }
+    .head h2 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 800; letter-spacing: -.02em; }
+    .head p { color: var(--soft); max-width: 30rem; }
+    .dot { display: inline-block; width: .5em; height: .5em; border-radius: 50%; margin-left: .12em; vertical-align: baseline; }
+
+    /* journey */
+    .journey { display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; gap: 1.25rem; list-style: none; counter-reset: stop; }
+    .stop { position: relative; padding: 1.75rem; border-radius: var(--radius); color: var(--ink); }
+    .stop:nth-child(1) { background: #FFE9EE; }
+    .stop:nth-child(2) { background: #EAF4FF; }
+    .stop:nth-child(3) { background: #EDE8FF; }
+    .stop .year { font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 2.6rem; line-height: 1; }
+    .stop:nth-child(1) .year { color: var(--coral); }
+    .stop:nth-child(2) .year { color: var(--sky); }
+    .stop:nth-child(3) .year { color: var(--violet); }
+    .stop h3 { font-size: 1.35rem; margin-top: .7rem; }
+    .stop p { margin-top: .45rem; color: var(--soft); font-size: .98rem; }
+    .stop .flag { position: absolute; top: 1.5rem; right: 1.5rem; font-size: 1.6rem; }
+    .about-more { margin-top: 2rem; display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.25rem; }
+    .about-more .card { background: #fff; border-radius: var(--radius); padding: 1.75rem; }
+    .about-more h3 { font-size: 1.2rem; margin-bottom: .6rem; }
+    .about-more p { color: var(--soft); }
+    .langs { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; }
+    .langs li { padding: .35rem .8rem; border-radius: 10px; font-size: .93rem; font-weight: 500; }
+    .langs li:nth-child(5n+1) { background: #FFF3D1; }
+    .langs li:nth-child(5n+2) { background: #DDF6F3; }
+    .langs li:nth-child(5n+3) { background: #FFE2E8; }
+    .langs li:nth-child(5n+4) { background: #E3EFFF; }
+    .langs li:nth-child(5n+5) { background: #ECE7FF; }
+    .langs small { color: var(--soft); font-weight: 400; }
+
+    /* resume */
+    .resume-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 1.25rem; }
+    .resume-column { min-width: 0; }
+    .resume-title { display: flex; align-items: center; gap: .65rem; margin-bottom: 1rem; font-size: 1.35rem; }
+    .resume-title span { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 10px; font-size: 1rem; }
+    .resume-column:first-child .resume-title span { background: #EDE8FF; }
+    .resume-column:last-child .resume-title span { background: #FFE2E8; }
+    .resume-list { list-style: none; display: grid; gap: .9rem; }
+    .resume-item { position: relative; background: #fff; border-radius: 18px; padding: 1.35rem 1.4rem 1.35rem 1.65rem; overflow: hidden; }
+    .resume-item::before { content: ""; position: absolute; left: 0; top: 1.35rem; bottom: 1.35rem; width: 4px; border-radius: 0 4px 4px 0; background: var(--violet); }
+    .resume-column:last-child .resume-item::before { background: var(--coral); }
+    .resume-meta { margin-bottom: .35rem; }
+    .resume-item h3 { font-size: 1.08rem; }
+    .resume-place { color: var(--soft); font-size: .93rem; margin-top: .15rem; }
+    .resume-item p { color: var(--soft); font-size: .95rem; margin-top: .55rem; }
+    /* projects */
+    .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; list-style: none; }
+    .proj { background: #fff; border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform .2s ease, box-shadow .2s ease; }
+    .proj:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -24px rgba(28,31,59,.4); }
+    .proj a { text-decoration: none; display: flex; flex-direction: column; height: 100%; }
+    .proj .top { height: 8.5rem; display: grid; place-items: center; font-size: 3rem; position: relative; overflow: hidden; }
+    .proj .top img { width: 100%; height: 100%; object-fit: cover; }
+    .proj .body { padding: 1.3rem 1.4rem 1.5rem; flex: 1; display: flex; flex-direction: column; }
+    .proj h3 { font-size: 1.2rem; }
+    .proj p { color: var(--soft); font-size: .96rem; margin-top: .4rem; flex: 1; }
+    .proj .go { margin-top: 1rem; font-weight: 700; font-size: .92rem; }
+    .t-violet { background: #EDE8FF; } .t-violet + .body .go { color: var(--violet); }
+    .t-coral { background: #FFE2E8; }  .t-coral + .body .go { color: var(--coral); }
+    .t-teal { background: #DDF6F3; }   .t-teal + .body .go { color: var(--teal); }
+    .t-sun { background: #FFF3D1; }    .t-sun + .body .go { color: #C98A00; }
+    .t-sky { background: #E3EFFF; }    .t-sky + .body .go { color: var(--sky); }
+
+    /* papers */
+    .papers { list-style: none; display: grid; gap: .9rem; }
+    .paper a, .paper-entry { display: grid; grid-template-columns: 5rem 1fr auto; gap: 1.25rem; align-items: center; background: #fff; border-radius: 18px; padding: 1.1rem 1.4rem; text-decoration: none; }
+    .paper a:hover { background: #FBFAFF; }
+    .paper .yr { font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 1.5rem; color: var(--violet); }
+    .paper .paper-status { color: var(--violet); font-size: .9rem; font-weight: 700; }
+    .paper h3 { font-family: "DM Sans"; font-size: 1.02rem; font-weight: 700; line-height: 1.35; }
+    .paper p { color: var(--soft); font-size: .9rem; margin-top: .15rem; }
+    .paper .arr { font-size: 1.3rem; color: var(--soft); }
+
+    /* sports */
+    .sports-band { background: var(--ink); color: #fff; border-radius: clamp(24px, 4vw, 40px); padding: clamp(2rem, 5vw, 3.5rem); }
+    .sports-band .head p { color: #B9BCD6; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem; list-style: none; }
+    .stat { border-radius: 18px; padding: 1.2rem 1.4rem; }
+    .stat:nth-child(1) { background: var(--sun); color: var(--ink); }
+    .stat:nth-child(2) { background: var(--coral); }
+    .stat:nth-child(3) { background: var(--teal); }
+    .stat b { display: block; font-family: "Bricolage Grotesque"; font-size: 1.6rem; line-height: 1.15; }
+    .stat span { font-size: .95rem; opacity: .9; }
+    .filters { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .filters button { font: inherit; font-weight: 700; font-size: .93rem; padding: .5rem 1rem; border-radius: 999px; border: 2px solid #3A3E63; background: transparent; color: #fff; cursor: pointer; transition: background .2s, border-color .2s; }
+    .filters button[aria-pressed="true"] { background: #fff; color: var(--ink); border-color: #fff; }
+    .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; list-style: none; }
+    .gallery li[hidden] { display: none; }
+    .gallery figure { margin: 0; }
+    .gallery .ph { border-radius: 16px; overflow: hidden; aspect-ratio: 1; background: #2A2E52; }
+    .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+    .gallery a:hover img { transform: scale(1.05); }
+    .gallery a { text-decoration: none; }
+    .gallery figcaption { margin-top: .55rem; font-size: .92rem; font-weight: 500; line-height: 1.3; }
+    .gallery figcaption span { display: block; color: #9EA2C2; font-weight: 400; font-size: .85rem; }
+
+    /* contact */
+    .hello { position: relative; overflow: hidden; border-radius: clamp(24px, 4vw, 40px); padding: clamp(2.5rem, 6vw, 4.5rem); background: linear-gradient(120deg, var(--violet), #8D5CF6 45%, var(--coral)); color: #fff; text-align: center; }
+    .hello::before, .hello::after { content: ""; position: absolute; border-radius: 50%; }
+    .hello::before { width: 14rem; height: 14rem; background: var(--sun); opacity: .9; left: -5rem; bottom: -6rem; }
+    .hello::after { width: 9rem; height: 9rem; background: var(--teal); right: -2.5rem; top: -3rem; }
+    .hello > * { position: relative; z-index: 1; }
+    .hello h2 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 800; letter-spacing: -.02em; }
+    .hello p { margin: 1rem auto 0; max-width: 32rem; opacity: .92; font-size: 1.1rem; }
+    .hello .btn { margin-top: 2rem; background: #fff; color: var(--ink); font-size: 1.05rem; }
+    .socials { margin-top: 1.75rem; display: flex; justify-content: center; flex-wrap: wrap; gap: .6rem; list-style: none; }
+    .socials a { display: inline-block; padding: .45rem 1rem; border-radius: 999px; background: rgba(255,255,255,.18); text-decoration: none; font-weight: 500; font-size: .95rem; transition: background .2s; }
+    .socials a:hover { background: rgba(255,255,255,.32); }
+
+    footer { padding: 2.5rem 0 3rem; color: var(--soft); font-size: .9rem; text-align: center; }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 960px) {
+      .projects, .gallery { grid-template-columns: repeat(2, 1fr); }
+      .resume-grid { grid-template-columns: 1fr; }
+      .journey, .about-more { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .nav .wrap { height: auto; min-height: 4.25rem; flex-wrap: wrap; gap: .25rem; padding-top: .35rem; padding-bottom: .35rem; }
+      .menu-toggle { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 2.75rem; height: 2.75rem; margin-left: auto; padding: .6rem; border: 0; border-radius: 10px; background: #fff; cursor: pointer; }
+      .menu-toggle span { display: block; width: 100%; height: 2px; border-radius: 2px; background: var(--ink); }
+      .nav ul { display: none; width: 100%; flex-direction: column; gap: .2rem; padding: .25rem 0 .65rem; }
+      .nav.menu-open ul { display: flex; }
+      .nav ul li { width: 100%; }
+      .nav ul a { display: block; padding: .55rem .8rem; font-size: .95rem; }
+      .hero .wrap { grid-template-columns: 1fr; }
+      .portrait { order: -1; width: min(80%, 19rem); }
+      .stats { grid-template-columns: 1fr; }
+      .paper a, .paper-entry { grid-template-columns: 1fr auto; }
+      .paper .yr { grid-column: 1 / -1; font-size: 1.15rem; }
+    }
+    @media (max-width: 520px) {
+      .projects { grid-template-columns: 1fr; }
+      .gallery { gap: .75rem; }
+    }
+  </style>
 </head>
-
-
 <body>
 
-  <!--
-    - #MAIN
-  -->
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a class="logo" href="#top">shahid<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+      <ul id="primary-navigation">
+        <li><a href="#about">About</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#papers">Papers</a></li>
+        <li><a href="#sports">Sports</a></li>
+        <li><a class="hi" href="#hello">Say hi</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <span class="wave">👋 Hello there, I'm</span>
+        <h1><span class="name">Shahid Abbas</span></h1>
+        <p class="intro">
+          A software engineer in Espoo who <strong>teaches machines to find hidden defects</strong> in metal,
+          using ultrasound, eddy currents and X-rays. When I'm not coding, I'm probably on a football pitch or a badminton court.
+        </p>
+        <ul class="chips">
+          <li class="chip"><i>📍</i> Espoo, Finland</li>
+          <li class="chip"><i>🎓</i> Aalto University</li>
+          <li class="chip"><i>🧠</i> Deep learning</li>
+          <li class="chip"><i>💻</i> Software Developer</li>
+          <li class="chip"><i>🔍</i> NDT</li>
+          <li class="chip"><i>📡</i> PAUT</li>
+          <li class="chip"><i>🏸</i> Badminton</li>
+          <li class="chip"><i>⚽</i> Football</li>
+        </ul>
+        <div class="cta">
+          <a class="btn btn-main" href="#resume">View resume</a>
+          <a class="btn btn-ghost" href="https://github.com/abbassi007" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <div class="portrait">
+        <span class="blob b1"></span>
+        <span class="blob b2"></span>
+        <span class="blob b3"></span>
+        <img src="./assets/images/shahid.jpg" alt="Shahid Abbas smiling">
+        <span class="sticker">🇵🇰 → 🇰🇷 → 🇫🇮</span>
+        <span class="sticker s2">5 languages 💬</span>
+      </div>
+    </div>
+  </header>
 
   <main>
 
-    <!--
-      - #SIDEBAR
-    -->
-
-    <aside class="sidebar" data-sidebar>
-
-      <div class="sidebar-info">
-
-        <figure class="avatar-box">
-          <img src="./assets/images/shahid.jpg" alt="Shahid Abbas" width="80">
-        </figure>
-
-        <div class="info-content">
-          <h1 class="name" title="Richard hanrick">Shahid Abbas</h1>
-
-          <p class="title">Software Engineer | Software Developer</p>
+    <section id="about">
+      <div class="wrap">
+        <div class="head">
+          <h2>A bit about me<span class="dot" style="background: var(--coral)"></span></h2>
         </div>
 
-        <button class="info_more-btn" data-sidebar-btn>
-          <span>Show Contacts</span>
+        <ol class="journey">
+          <li class="stop">
+            <span class="flag">🇵🇰</span>
+            <span class="year">2013</span>
+            <h3>Peshawar</h3>
+          </li>
+          <li class="stop">
+            <span class="flag">🇰🇷</span>
+            <span class="year">2019</span>
+            <h3>Seoul</h3>
+          </li>
+          <li class="stop">
+            <span class="flag">🇫🇮</span>
+            <span class="year">2024</span>
+            <h3>Espoo</h3>
+          </li>
+        </ol>
 
-          <ion-icon name="chevron-down"></ion-icon>
-        </button>
+        <div class="about-more">
+          <div class="card">
+            <h3>What I enjoy</h3>
+            <p>I love building things: hardware, software, and the models that connect them.</p>
+          </div>
+          <div class="card">
+            <h3>Languages I speak</h3>
+            <ul class="langs">
+              <li>Pashto <small>native</small></li>
+              <li>Urdu <small>native</small></li>
+              <li>English <small>fluent</small></li>
+              <li>Finnish <small>learning</small></li>
+              <li>Korean <small>basics</small></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resume">
+      <div class="wrap">
+        <div class="head">
+          <h2>Resume<span class="dot" style="background: var(--violet)"></span></h2>
+        </div>
+
+        <div class="resume-grid">
+          <div class="resume-column">
+            <h3 class="resume-title"><span aria-hidden="true">🎓</span> Education</h3>
+            <ul class="resume-list">
+              <li class="resume-item">
+                <div class="resume-meta"><h3>M.Sc. Electronics Engineering</h3></div>
+                <div class="resume-place">Sejong University · Seoul, South Korea</div>
+                <p>CGPA: 3.83/4.5</p>
+                <p>Thesis title: Learned image compression with hierarchical error transform and exploration study on striped region distortion.</p>
+              </li>
+              <li class="resume-item">
+                <div class="resume-meta"><h3>B.Sc. Computer Systems Engineering</h3></div>
+                <div class="resume-place">University of Engineering &amp; Technology · Peshawar, Pakistan</div>
+                <p>CGPA: 2.94/4.00</p>
+                <p>Thesis title: Route Selection based on automobile traffic congestion.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="resume-column">
+            <h3 class="resume-title"><span aria-hidden="true">💼</span> Experience</h3>
+            <ul class="resume-list">
+              <li class="resume-item">
+                <div class="resume-meta"><h3>Project Employee</h3></div>
+                <div class="resume-place">Aalto University · Espoo, Finland</div>
+                <p>Project: Machine Learning Powered Non-destructive Testing.</p>
+              </li>
+              <li class="resume-item">
+                <div class="resume-meta"><h3>Teaching Assistant</h3></div>
+                <div class="resume-place">Aalto University · Espoo, Finland</div>
+                <p>Courses: MEC-E6003 – Material Safety, and MEC-E6004 – NDT.</p>
+              </li>
+              <li class="resume-item">
+                <div class="resume-meta"><h3>Software Engineer</h3></div>
+                <div class="resume-place">Sejong University · Seoul, South Korea</div>
+                <p>Project: JPEG AI and JPEG XT Image Coding.</p>
+              </li>
+              <li class="resume-item">
+                <div class="resume-meta"><h3>Research Engineer</h3></div>
+                <div class="resume-place">Sejong University · Seoul, South Korea</div>
+                <p>Project: JPEG Coding of Digital Representations of Images.</p>
+              </li>
+              <li class="resume-item">
+                <div class="resume-meta"><h3>Game Developer</h3></div>
+                <div class="resume-place">The GamesLink Studio · Peshawar, Pakistan</div>
+                <p>Project: 2D/3D Unity Games.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
 
       </div>
+    </section>
 
-      <div class="sidebar-info_more">
+    <section id="projects">
+      <div class="wrap">
+        <div class="head">
+          <h2>Things I've built<span class="dot" style="background: var(--teal)"></span></h2>
+        </div>
 
-        <div class="separator"></div>
-
-        <ul class="contacts-list">
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Email</p>
-
-              <a href="mailto:richard@example.com" class="contact-link">shahidabbassi002@gmail.com</a>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="phone-portrait-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Phone</p>
-
-              <a href="tel:+12133522795" class="contact-link">+358 50-572-1404</a>
-            </div>
-
-          </li>
-
-          <!--<li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="calendar-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Birthday</p>
-
-              <time datetime="1982-06-23">June 23, 1982</time>
-            </div>
-
-          </li>-->
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Location</p>
-
-              <address>Jämeräntaival 11 G, 02150, Espoo, Finland </address>
-            </div>
-
-          </li>
-
-        </ul>
-
-        <div class="separator"></div>
-
-        <ul class="social-list">
-
-          <!--<li class="social-item">
-            <a href="https://www.facebook.com/s.abbassii" target="_blank" ="social-link">
-              <ion-icon name="logo-facebook"></ion-icon>
-            </a>
-          </li>-->
-
-          <li class="social-item">
-            <a href="https://www.instagram.com/shahid_abbassii/" target="_blank" class="social-link">
-              <ion-icon name="logo-instagram"></ion-icon>
+        <ul class="projects">
+          <li class="proj">
+            <a href="https://github.com/abbassi007/Enhanced_Local_Tone_Mapping_TMO#readme" target="_blank" rel="noopener">
+              <div class="top t-sun" aria-label="Tone mapping brightness curve">
+                <svg width="68" height="68" viewBox="0 0 68 68" fill="none" aria-hidden="true">
+                  <rect x="9" y="8" width="50" height="50" rx="5" fill="#fff" stroke="#1C1F3B" stroke-width="3"/>
+                  <path d="M17 49V17M17 49H52" stroke="#1C1F3B" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M21 44C28 42 29 34 35 31C42 27 44 24 50 21" stroke="#6C4DF6" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="26" cy="39" r="3" fill="#FFC23D"/>
+                  <circle cx="35" cy="31" r="3" fill="#FFC23D"/>
+                  <circle cx="45" cy="24" r="3" fill="#FFC23D"/>
+                  <path d="M20 14H47" stroke="#FFC23D" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="body">
+                <h3>Enhanced Local TMO</h3>
+                <p>Converts high dynamic range (HDR) images to low dynamic range (LDR) images using an enhanced local tone mapping operator.</p>
+                <span class="go">View code</span>
+              </div>
             </a>
           </li>
-
-          <!--<li class="social-item">
-            <a href="https://www.linkedin.com/in/shahid-abbassi/" target="_blank" class="social-link">
-              <ion-icon name="logo-linkedin"></ion-icon>
-            </a>
-          </li>-->
-
-          <li class="social-item">
-            <a href="https://github.com/abbassi007" target="_blank" class="social-link">
-              <ion-icon name="logo-github"></ion-icon>
+          <li class="proj">
+            <a href="https://github.com/abbassi007/Qt_Opencv_Gui#readme" target="_blank" rel="noopener">
+              <div class="top t-sun" aria-label="Computer vision lens">
+                <svg width="68" height="68" viewBox="0 0 68 68" fill="none" aria-hidden="true">
+                  <path d="M12 20H23L28 14H43L48 20H56C59.3 20 62 22.7 62 26V50C62 53.3 59.3 56 56 56H12C8.7 56 6 53.3 6 50V26C6 22.7 8.7 20 12 20Z" fill="#fff" stroke="#1C1F3B" stroke-width="3" stroke-linejoin="round"/>
+                  <circle cx="34" cy="37" r="13" fill="#E3EFFF" stroke="#3A9BF5" stroke-width="3"/>
+                  <circle cx="34" cy="37" r="6" fill="#6C4DF6"/>
+                  <circle cx="52" cy="27" r="2" fill="#FFC23D"/>
+                </svg>
+              </div>
+              <div class="body">
+                <h3>OpenCV GUI</h3>
+                <p>Build Qt GUI application supporting different computer vision and image processing functionalities.</p>
+                <span class="go">View code</span>
+              </div>
             </a>
           </li>
-
-        </ul>
-
-      </div>
-
-    </aside>
-
-
-
-
-
-    <!--
-      - #main-content
-    -->
-
-    <div class="main-content">
-
-      <!--
-        - #NAVBAR
-      -->
-
-      <nav class="navbar">
-
-        <ul class="navbar-list">
-
-          <li class="navbar-item">
-            <button class="navbar-link  active" data-nav-link>About</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Resume</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Publications</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Sports</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Contact</button>
-          </li>
-
-        </ul>
-
-      </nav>
-
-
-
-
-
-      <!--
-        - #ABOUT
-      -->
-
-      <article class="about  active" data-page="about">
-
-        <header>
-          <h2 class="h2 article-title">About me</h2>
-        </header>
-
-        <section class="about-text">
-          <p>
-            Hello! I am Shahid Abbas. Software Engineer and Developer.
-          </p>
-          <p>
-            A passionate software engineer with a strong background in building applications across image coding and learned-based image compression. I bring hands-on experience designing and developing robust software solutions, with a versatile skill set spanning Python, C/C++, Qt, HTML, CSS, JavaScript, and OpenCV, along with deep learning frameworks including Keras, TensorFlow, and PyTorch.
-          </p>
-          <p>
-            I combine strong analytical and problem-solving abilities with clear communication, and I am committed to writing clean, maintainable code. I thrive in collaborative environments, valuing teamwork and diverse perspectives as key drivers of building better software.
-          </p>
-        </section>
-
-
-        <section class="about-text">
-          <h3 class="h3 service-title">Languages</h3>
-          <p><b>English:</b> Proficient <b>Finnish:</b> A2.2 - B1.1 Level <b>Korean:</b> Basic <b>Pushto:</b> Native <b>Urdu:</b> Native</p> 
-        </section>
-
-        
-
-
-        <!--
-          - service
-        -->
-
-        <section class="service">
-
-          <h3 class="h3 service-title">Projects</h3>
-
-          <ul class="service-list">
-
-            <a href="https://github.com/abbassi007/Enhanced_Local_Tone_Mapping_TMO#readme" target="_blank" >
-              <li class="service-item">
-
-                <div class="service-icon-box">
-                  <img src="./assets/images/icon-design.svg
-                  " alt="design icon" width="40">
-                </div>
-  
-                <div class="service-content-box">
-                  <h4 class="h4 service-item-title">Ehanced Local TMO</h4>
-  
-                  <p class="service-item-text">
-                    Enhanced Local Tone Mapping Operator convert high dynamic range (HDR) images to low dynamic range (LDR) images.
-                  </p>
-                </div>
-  
-              </li>
+          <li class="proj">
+            <a href="https://github.com/abbassi007" target="_blank" rel="noopener">
+              <div class="top t-sun">📱</div>
+              <div class="body">
+                <h3>Desktop Application</h3>
+                <p>Build a small desktop application in order to perform subjective evaluation of different images.</p>
+                <span class="go">View code</span>
+              </div>
             </a>
-
-            <a href="https://github.com/abbassi007/Qt_Opencv_Gui#readme" target="_blank">
-              <li class="service-item">
-
-                <div class="service-icon-box">
-                  <img src="./assets/images/icon-dev.svg" alt="Web development icon" width="40">
-                </div>
-  
-                <div class="service-content-box">
-                  <h4 class="h4 service-item-title">OpenCV GUI</h4>
-  
-                  <p class="service-item-text">
-                    Build Qt GUI application supporting different computer vision and image processing functionalities.
-                  </p>
-                </div>
-  
-              </li>
+          </li>
+          <li class="proj">
+            <a href="https://github.com/abbassi007" target="_blank" rel="noopener">
+              <div class="top t-sun">📚</div>
+              <div class="body">
+                <h3>HackerRank Library</h3>
+                <p>Start implementation of small library for the solution of C++ HackerRank questions, starting from easy level question to hard one.</p>
+                <span class="go">View code</span>
+              </div>
             </a>
-
-            <a href="https://github.com/abbassi007/Desktop-Application-for-Subjective-Evalution#readme" target="_blank">
-              <li class="service-item">
-
-                <div class="service-icon-box">
-                  <img src="./assets/images/icon-app.svg" alt="mobile app icon" width="40">
-                </div>
-  
-                <div class="service-content-box">
-                  <h4 class="h4 service-item-title"> Desktop Application</h4>
-  
-                  <p class="service-item-text">
-                    Buid a small desktop application in order to perform subjective evaluation of different images.
-                  </p>
-                </div>
-  
-              </li>
-            </a>
-
-            <a href="https://github.com/abbassi007/HackerRank-Questions-Library#readme" target="_blank">
-              <li class="service-item">
-
-                <div class="service-icon-box">
-                  <img src="./assets/images/icon-dev.svg" alt="camera icon" width="40">
-                </div>
-  
-                <div class="service-content-box">
-                  <h4 class="h4 service-item-title">HackerRank Library</h4>
-  
-                  <p class="service-item-text">
-                    Start implimentation of small Library for the solution of C++ Hackerank questions, start from the easy level question to hard one.
-                  </p>
-                </div>
-  
-              </li>
-            </a>
-
+          </li>
+          <li class="proj">
             <a href="./assets/vedios/ut.mp4" target="_blank">
-              <li class="service-item">
-
-                <div class="service-icon-box">
-                  <img src="./assets/images/icons-laptop.png" alt="camera icon" width="40">
-                </div>
-  
-                <div class="service-content-box">
-                  <h4 class="h4 service-item-title">UT data acquisition system</h4>
-  
-                  <p class="service-item-text">
-                    A mechanised data acquisition system for ultrasonic testing.
-                  </p>
-                </div>
-  
-              </li>
+              <div class="top t-sky" aria-label="Ultrasonic pulse echo signal on an acquisition device">
+                <svg width="68" height="68" viewBox="0 0 68 68" fill="none" aria-hidden="true">
+                  <rect x="8" y="9" width="52" height="42" rx="5" fill="#fff" stroke="#1C1F3B" stroke-width="3"/>
+                  <path d="M14 32H20L23 27L27 17L31 39L35 28H40L43 22L47 34L50 29H54" stroke="#3A9BF5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M21 57H47M27 51V57M41 51V57" stroke="#1C1F3B" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M21 61H47" stroke="#1C1F3B" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="body">
+                <h3>UT Data Acquisition System</h3>
+                <p>A mechanised data acquisition system for ultrasonic testing.</p>
+                <span class="go">Watch video</span>
+              </div>
             </a>
-
+          </li>
+          <li class="proj">
             <a href="./assets/vedios/ect.mp4" target="_blank">
-              <li class="service-item">
-
-                <div class="service-icon-box">
-                  <img src="./assets/images/icons-laptop.png" alt="camera icon" width="40">
-                </div>
-  
-                <div class="service-content-box">
-                  <h4 class="h4 service-item-title">ECT data acquisition system</h4>
-  
-                  <p class="service-item-text">
-                    A mechanised data acquisition system for eddy current testing.
-                  </p>
-                </div>
-  
-              </li>
+              <div class="top t-sky" aria-label="Eddy current signal on an acquisition device">
+                <svg width="68" height="68" viewBox="0 0 68 68" fill="none" aria-hidden="true">
+                  <rect x="8" y="9" width="52" height="42" rx="5" fill="#fff" stroke="#1C1F3B" stroke-width="3"/>
+                  <path d="M15 30H21L25 20L31 39L37 24L41 31H53" stroke="#3A9BF5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M21 57H47M27 51V57M41 51V57" stroke="#1C1F3B" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M21 61H47" stroke="#1C1F3B" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="body">
+                <h3>ECT Data Acquisition System</h3>
+                <p>A mechanised data acquisition system for eddy current testing.</p>
+                <span class="go">Watch video</span>
+              </div>
             </a>
-
+          </li>
+          <li class="proj">
             <a href="./assets/vedios/TIG.mp4" target="_blank">
-              <li class="service-item">
-
-                <div class="service-icon-box">
-                  <img src="./assets/images/icon-design.svg" alt="camera icon" width="40">
-                </div>
-  
-                <div class="service-content-box">
-                  <h4 class="h4 service-item-title">Automotive Welding Machine</h4>
-  
-                  <p class="service-item-text">
-                    The aim is to use the welding technologies (TIG & MIG) in order to implant/embed imperfections in the material.
-                  </p>
-                </div>
-  
-              </li>
+              <div class="top t-sun" aria-label="Welding torch and arc">
+                <svg width="68" height="68" viewBox="0 0 68 68" fill="none" aria-hidden="true">
+                  <path d="M14 15L37 38" stroke="#1C1F3B" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M10 11L17 4L32 19L25 26L10 11Z" fill="#fff" stroke="#1C1F3B" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M34 35L41 42" stroke="#1C1F3B" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M42 43L35 53L47 50L43 62L55 46L46 48L51 39" stroke="#FF5E7A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M25 51H37M48 57H59" stroke="#1C1F3B" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M45 31V25M54 36L59 32M37 34L32 30" stroke="#FFC23D" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="body">
+                <h3>Automotive Welding Machine</h3>
+                <p>The aim is to use welding technologies (TIG &amp; MIG) in order to implant/embedd imperfections in the material.</p>
+                <span class="go">Watch video</span>
+              </div>
             </a>
-
+          </li>
+          <li class="proj">
             <a href="./assets/vedios/TIG demo.mp4" target="_blank">
-              <li class="service-item">
-
-                <div class="service-icon-box">
-                  <img src="./assets/images/icon-design.svg" alt="camera icon" width="40">
-                </div>
-  
-                <div class="service-content-box">
-                  <h4 class="h4 service-item-title">TIG Welding Demo</h4>
-  
-                  <p class="service-item-text">
-                    TIG welding demo using automated system. 
-                  </p>
-                </div>
-  
-              </li>
+              <div class="top t-sun" aria-label="Welding torch and arc">
+                <svg width="68" height="68" viewBox="0 0 68 68" fill="none" aria-hidden="true">
+                  <path d="M14 15L37 38" stroke="#1C1F3B" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M10 11L17 4L32 19L25 26L10 11Z" fill="#fff" stroke="#1C1F3B" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M34 35L41 42" stroke="#1C1F3B" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M42 43L35 53L47 50L43 62L55 46L46 48L51 39" stroke="#FF5E7A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M25 51H37M48 57H59" stroke="#1C1F3B" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M45 31V25M54 36L59 32M37 34L32 30" stroke="#FFC23D" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="body">
+                <h3>TIG Welding Demo</h3>
+                <p>TIG welding demo using automated system.</p>
+                <span class="go">Watch video</span>
+              </div>
             </a>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-          </ul>
-
-        </section>
-
-
-        <!--
-          - testimonials
-        -->
-
-        <!--<section class="testimonials">
-
-          <h3 class="h3 testimonials-title">Testimonials</h3>
-
-          <ul class="testimonials-list has-scrollbar">
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-1.png" alt="Daniel lewis" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Daniel lewis</h4>
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    Richard was hired to create a corporate identity. We were very pleased with the work done. She has a
-                    lot of experience
-                    and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt
-                    consectetur adipiscing
-                    elit, seds do et eiusmod tempor incididunt ut laborels dolore magnarels alia.
-                  </p>
-                </div>
-
-              </div>
-            </li>
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-2.png" alt="Jessica miller" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Jessica miller</h4>
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    Richard was hired to create a corporate identity. We were very pleased with the work done. She has a
-                    lot of experience
-                    and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt
-                    consectetur adipiscing
-                    elit, seds do et eiusmod tempor incididunt ut laborels dolore magnarels alia.
-                  </p>
-                </div>
-
-              </div>
-            </li>
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-3.png" alt="Emily evans" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Emily evans</h4>
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    Richard was hired to create a corporate identity. We were very pleased with the work done. She has a
-                    lot of experience
-                    and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt
-                    consectetur adipiscing
-                    elit, seds do et eiusmod tempor incididunt ut laborels dolore magnarels alia.
-                  </p>
-                </div>
-
-              </div>
-            </li>
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-4.png" alt="Henry william" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Henry william</h4>
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    Richard was hired to create a corporate identity. We were very pleased with the work done. She has a
-                    lot of experience
-                    and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt
-                    consectetur adipiscing
-                    elit, seds do et eiusmod tempor incididunt ut laborels dolore magnarels alia.
-                  </p>
-                </div>
-
-              </div>
-            </li>
-
-          </ul>
-
-        </section> -->
-
-
-        <!--
-          - testimonials modal
-        -->
-
-        <div class="modal-container" data-modal-container>
-
-          <div class="overlay" data-overlay></div>
-
-          <section class="testimonials-modal">
-
-            <button class="modal-close-btn" data-modal-close-btn>
-              <ion-icon name="close-outline"></ion-icon>
-            </button>
-
-            <div class="modal-img-wrapper">
-              <figure class="modal-avatar-box">
-                <img src="./assets/images/avatar-1.png" alt="Daniel lewis" width="80" data-modal-img>
-              </figure>
-
-              <img src="./assets/images/icon-quote.svg" alt="quote icon">
-            </div>
-
-            <div class="modal-content">
-
-              <h4 class="h3 modal-title" data-modal-title>Daniel lewis</h4>
-
-              <time datetime="2021-06-14">14 June, 2021</time>
-
-              <div data-modal-text>
-                <p>
-                  Richard was hired to create a corporate identity. We were very pleased with the work done. She has a
-                  lot of experience
-                  and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt
-                  consectetur adipiscing
-                  elit, seds do et eiusmod tempor incididunt ut laborels dolore magnarels alia.
-                </p>
-              </div>
-
-            </div>
-
-          </section>
-
+    <section id="papers">
+      <div class="wrap">
+        <div class="head">
+          <h2>Papers I've written<span class="dot" style="background: var(--violet)"></span></h2>
         </div>
+        <ul class="papers">
+          <li class="paper"><div class="paper-entry">
+            <span class="yr">2026</span>
+            <div><h3>Influence of beamforming and imaging reconstruction algorithms on detectability and sizing of flaws in ultrasonic non-destructive evaluation</h3><p>Submitted to the <em>Journal of Nondestructive Evaluation</em></p></div>
+          </div></li>
+          <li class="paper"><a href="https://github.com/abbassi007/He_transform" target="_blank" rel="noopener">
+            <span class="yr">2022</span>
+            <div><h3>Learned image compression with hierarchical error transform</h3><p>Master's thesis, Sejong University</p></div>
+            <span class="arr" aria-hidden="true">↗</span></a></li>
+          <li class="paper"><a href="https://github.com/abbassi007/SRD_Analysis/blob/master/Paper/Paper.pdf" target="_blank" rel="noopener">
+            <span class="yr">2021</span>
+            <div><h3>Directional distortion on stripe regions in deep-learning image coding</h3><p>KSII Conference</p></div>
+            <span class="arr" aria-hidden="true">↗</span></a></li>
+          <li class="paper"><a href="https://github.com/abbassi007/CCT_for_JPEG/blob/master/Paper/Adjustment%20of%20color%20coordinates%20to%20improve%20JPEG%20compression%20performance.pdf" target="_blank" rel="noopener">
+            <span class="yr">2020</span>
+            <div><h3>Adjustment of colour coordinates to improve JPEG compression</h3><p>ICONI 2020</p></div>
+            <span class="arr" aria-hidden="true">↗</span></a></li>
+          <li class="paper"><a href="https://koreascience.kr/article/CFKO202023758834113.page" target="_blank" rel="noopener">
+            <span class="yr">2020</span>
+            <div><h3>Improving JPEG coding with colour coordinate tuning</h3><p>Korean Society of Broadcast Engineers Conference</p></div>
+            <span class="arr" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </section>
 
-
-        <!--
-          - clients
-        -->
-
-        <!--<section class="clients">
-
-          <h3 class="h3 clients-title">Clients</h3>
-
-          <ul class="clients-list has-scrollbar">
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-1-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-2-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-3-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-4-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-5-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-6-color.png" alt="client logo">
-              </a>
-            </li>
-
-          </ul>
-
-        </section> -->
-
-      </article>
-
-
-
-
-
-      <!--
-        - #RESUME
-      -->
-
-      <article class="resume" data-page="resume">
-
-        <header>
-          <h2 class="h2 article-title">Resume</h2>
-        </header>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Education</h3>
+    <section id="sports">
+      <div class="wrap">
+        <div class="sports-band">
+          <div class="head">
+            <h2>Off the clock<span class="dot" style="background: var(--sun)"></span></h2>
+            <p>Sport is how I met half my friends in Korea and Finland.</p>
           </div>
 
-          <ol class="timeline-list">
+          <ul class="stats">
+            <li class="stat"><b>🏆 Asian Cup</b><span>Winners, Tampere 2023</span></li>
+            <li class="stat"><b>🏸 Rank 210</b><span>Badminton Finland</span></li>
+            <li class="stat"><b>⚽ K5 League</b><span>Played in South Korea</span></li>
+          </ul>
 
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">M.SC. Electronics Engineering</h4>
-              <span>Sejong University, Seoul South Korea</span>
-              <!--<span>2019 — 2021</span>-->
-              <span>CGPA: 3.83/4.5</span> 
-
-              <p class="timeline-text">
-                <b>Thesis title:</b> learned image compression with hierarchical error transform and
-                exploration study on striped region distortion.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">B.Sc. Computer Systems Engineering</h4>
-              <span>University of Engineering & Technology Peshawar, Pakistan</span>
-              <!-- <span>2013 — 2017</span> -->
-              <span>CGPA: 2.94/4.00</span> 
-              
-              <p class="timeline-text">
-                <b>Thesis title:</b> Route Selection based on automobile traffic congestion.
-              </p>
-
-            </li>
-
-          </ol>
-
-        </section>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Experience</h3>
+          <div class="filters" role="group" aria-label="Filter photos">
+            <button aria-pressed="true" data-filter="all">All</button>
+            <button aria-pressed="false" data-filter="football">⚽ Football</button>
+            <button aria-pressed="false" data-filter="badminton">🏸 Badminton</button>
+            <button aria-pressed="false" data-filter="cycling">🚴 Cycling</button>
           </div>
 
-          <ol class="timeline-list">
-
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Project Employee</h4>
-              <span>Aalto University, Espoo, Finland.</span>
-              <!--<span>Nov 2024 — Present</span>-->
-              
-
-              <p class="timeline-text">
-                <b>Project:</b> Machine Learning Powered Non-destructive Testing.
-                
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Teaching Assistant</h4>
-              <span>Aalto University, Espoo, Finland.</span>
-              <!--<span>Nov 2024 — Present</span>-->
-              
-
-              <p class="timeline-text">
-                <b>Courses:</b> MEC-E6003 - Material Safety, and MEC-E6004 - NDT.
-                
-              </p>
-
-            </li>
-
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Software Engineer</h4>
-              <span>Sejong University Seoul, South Korea</span>
-              <!--<span>Aug 2021 — Feb 2022</span>-->
-
-              <p class="timeline-text">
-                <b>Project:</b> JPEG AI and JPEG XT Images Coding.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Research Engineer</h4>
-              <span>Sejong University Seoul, South Korea</span>
-              <!--<span>Mar 2019 — Aug 2021</span>-->
-
-              <p class="timeline-text">
-                <b>Project:</b> JPEG Coding of Digital Representations of Images.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Game Developer</h4>
-              <span>The GamesLink Studio Peshawar, Pakistan</span>
-              <!--<span>Sep 2017 — Aug 2018</span>-->
-
-              <p class="timeline-text">
-                <b>Project:</b> 2D/3D Unity Games.
-              </p>
-
-            </li>
-
-          </ol>
-
-        </section>
-
-        <section class="skill">
-
-          <h3 class="h3 skills-title">skills</h3>
-          <h3 class="h3 skills-title">Programming Languages</h3>
-          
-
-          <ul class="skills-list content-card">
-            
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                
-                <h5 class="h5">C/C++</h5>
-                <data value="90"></data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 90%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Python</h5>
-                <data value="70"></data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 85%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">C#</h5>
-                <data value="90"></data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 80%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">MATLAB</h5>
-                <data value="50"></data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 75%;"></div>
-              </div>
-
-            </li>
-
+          <ul class="gallery">
+            <li data-cat="football"><a href="./assets/images/Asian_cup.jpg" target="_blank"><figure><div class="ph"><img src="./assets/images/Asian_cup.jpg" alt="Asian Cup winners" loading="lazy"></div><figcaption>Asian Cup winners<span>Tampere, 2023</span></figcaption></figure></a></li>
+            <li data-cat="badminton"><a href="./assets/images/badminton1.jpg" target="_blank"><figure><div class="ph"><img src="./assets/images/badminton1.jpg" alt="Runner-up" loading="lazy"></div><figcaption>Runner-up<span>Badminton, Finland</span></figcaption></figure></a></li>
+            <li data-cat="football"><a href="./assets/images/Pak_team.jpg" target="_blank"><figure><div class="ph"><img src="./assets/images/Pak_team.jpg" alt="Pakistan team" loading="lazy"></div><figcaption>Pakistan team<span>Asian Cup, Finland</span></figcaption></figure></a></li>
+            <li data-cat="badminton"><a href="https://badmintonfinland.tournamentsoftware.com/player-profile/de876617-4d68-4502-b18b-0e2e1efb1749" target="_blank" rel="noopener"><figure><div class="ph"><img src="./assets/images/bad%20prof.jpg" alt="My badminton profile" loading="lazy"></div><figcaption>My badminton profile<span>Badminton Finland</span></figcaption></figure></a></li>
+            <li data-cat="football"><a href="./assets/images/football4.jpg" target="_blank"><figure><div class="ph"><img src="./assets/images/football4.jpg" alt="Inter-departmental trophy" loading="lazy"></div><figcaption>Inter-departmental trophy<span>Tampere University</span></figcaption></figure></a></li>
+            <li data-cat="cycling"><a href="./assets/images/cycle1.jpg" target="_blank"><figure><div class="ph"><img src="./assets/images/cycle1.jpg" alt="Cycling" loading="lazy"></div><figcaption>Cycling<span>Finland</span></figcaption></figure></a></li>
+            <li data-cat="badminton"><a href="https://www.instagram.com/p/CyK4oscNjfn/?img_index=1" target="_blank" rel="noopener"><figure><div class="ph"><img src="./assets/images/Mahti.png" alt="University tournament" loading="lazy"></div><figcaption>University tournament<span>Tampere, 2023</span></figcaption></figure></a></li>
+            <li data-cat="football"><a href="./assets/images/football1.jpg" target="_blank"><figure><div class="ph"><img src="./assets/images/football1.jpg" alt="K5 League" loading="lazy"></div><figcaption>K5 League<span>South Korea</span></figcaption></figure></a></li>
+            <li data-cat="badminton"><a href="https://www.akateeminenmahti.fi/sulkapallo/" target="_blank" rel="noopener"><figure><div class="ph"><img src="./assets/images/badminton3.png" alt="Mahti Badminton Club" loading="lazy"></div><figcaption>Mahti Badminton Club<span>Finland</span></figcaption></figure></a></li>
+            <li data-cat="football"><a href="https://www.kfa.or.kr/competition/competition.php?act=k567" target="_blank" rel="noopener"><figure><div class="ph"><img src="./assets/images/football2.jpg" alt="KFA member" loading="lazy"></div><figcaption>KFA member<span>Korea Football Association</span></figcaption></figure></a></li>
+            <li data-cat="cycling"><a href="./assets/images/cycle2.JPG" target="_blank"><figure><div class="ph"><img src="./assets/images/cycle2.JPG" alt="Cycling" loading="lazy"></div><figcaption>Cycling<span>South Korea</span></figcaption></figure></a></li>
+            <li data-cat="badminton"><a href="https://sites.tuni.fi/sportuni/" target="_blank" rel="noopener"><figure><div class="ph"><img src="./assets/images/badminton2.jpeg" alt="SportUni" loading="lazy"></div><figcaption>SportUni<span>Tampere University</span></figcaption></figure></a></li>
           </ul>
+        </div>
+      </div>
+    </section>
 
-        </section>
-
-
-        <section class="skill">
-
-          <h3 class="h3 skills-title">Web</h3>
-          <ul class="skills-list content-card">
-            
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                
-                <h5 class="h5">HTML</h5>
-                <data value="80"></data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 90%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">CSS</h5>
-                <data value="70"></data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 85%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">JavaScript</h5>
-                <data value="90"></data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 75%;"></div>
-              </div>
-
-            </li>
-
+    <section id="hello">
+      <div class="wrap">
+        <div class="hello">
+          <h2>Let's talk!</h2>
+          <p>Got a project, a question, or need a badminton partner? Drop me a message.</p>
+          <a class="btn" href="mailto:shahidabbassi002@gmail.com">✉️ shahidabbassi002@gmail.com</a>
+          <ul class="socials">
+            <li><a href="https://github.com/abbassi007" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.instagram.com/shahid_abbassii/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://wa.me/358468459582" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="tel:+358505721404">+358 50 572 1404</a></li>
           </ul>
-
-        </section>
-
-
-        <section class="skill">
-
-          <h3 class="h3 skills-title">Basics</h3>
-          <ul class="skills-list content-card">
-            
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                
-                <h5 class="h5">JAVA</h5>
-                <data value="70"></data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 77%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">SQL</h5>
-                <data value="70"></data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 75%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">PHP</h5>
-                <data value="70"></data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 70%;"></div>
-              </div>
-
-            </li>
-
-          </ul>
-
-        </section>
-
-        <section class="skill">
-
-          <h3 class="h3 skills-title">Others</h3>
-
-          <ul class="skills-list content-card">
-            
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                
-                <h5 class="h5">OpenCV</h5>
-                <data value="80"></data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 85%;"></div>
-              </div>
-
-            </li>
-
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">PyTorch</h5>
-                <data value="70"></data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 80%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">TensorFlow</h5>
-                <data value="70"></data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 85%;"></div>
-              </div>
-
-            </li>
-
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Keras</h5>
-                <data value="70"></data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 85%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Qt</h5>
-                <data value="90"></data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 80%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Git</h5>
-                <data value="50"></data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 80%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Docker</h5>
-                <data value="50"></data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 70%;"></div>
-              </div>
-
-            </li>
-
-            
-
-          </ul>
-
-        </section>
-
-      </article>
-
-      <!--
-        - #Publications
-        - #BLOG
-      -->
-
-      <article class="blog" data-page="publications">
-
-        <header>
-          <h2 class="h2 article-title">Publications</h2>
-        </header>
-
-        <section class="blog-posts">
-
-          <ul class="blog-posts-list">
-
-            <li class="blog-post-item">
-              <a href="https://github.com/abbassi007/CCT_for_JPEG/blob/master/Paper/Adjustment%20of%20color%20coordinates%20to%20improve%20JPEG%20compression%20performance.pdf" target="_blank">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/cct-framwork.png" alt="Design conferences in 2022" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">ICONI Conference</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">2020</time>
-                  </div>
-
-                  <!--<h3 class="h3 blog-item-title">Design conferences in 2022</h3>-->
-
-                  <p class="blog-text">
-                    <b>Abbas Shahid</b>, S. C.,Oh-JinKwon. (2020). <i>Adjustment of color coordinates to improve jpeg compression performance.</i> In The 12th International Conference on Internet (ICONI 2020).
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="https://koreascience.kr/article/CFKO202023758834113.page" target="_blank">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/color-coordinates-rotation.png" alt="Best fonts every designer" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Korean Conference</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">2020</time>
-                  </div>
-
-                  <!--<h3 class="h3 blog-item-title">Best fonts every designer</h3>-->
-
-                  <p class="blog-text">
-                    <b>Abbas Shahid</b>,O.-J. K., Seungcheol Choi. (2020). <i>An improvement of the jpeg coding performance using
-                      color coordinate tuning.</i> In Proceedings of the Korean Society of Broadcast Engineers Conference, pp. 318-320.
-                      The Korean Institute of Broadcast and Media Engineers.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="https://github.com/abbassi007/SRD_Analysis/blob/master/Paper/Paper.pdf" target="_blank">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/deep-model.png" alt="Design digest #80" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">KSII Conference</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">2021</time>
-                  </div>
-
-                  <!--<h3 class="h3 blog-item-title">Design digest #80</h3>-->
-
-                  <p class="blog-text">
-                    <b>Abbas Shahid</b>, O.-J. K. (2021). <i>Analysis of directional distortion on stripe regions in deep learning image
-                      coding based on ms-ssim.</i> In Korean Society for Internet Information.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="https://github.com/abbassi007/He_transform" target="_blank">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/he-transform.png" alt="UI interactions of the week" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category"></p>
-
-                    <!--<span class="dot"></span>-->
-
-                    <time datetime="2022-02-23"></time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Master Thesis</h3>
-
-                  <p class="blog-text">
-                    End-to-end learned image compression with hierarchical error transform
-                    and exploration study on striped region distortion.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-      <!--
-        - #Sports
-        - #PORTFOLIO
-      -->
-
-      <article class="portfolio" data-page="sports">
-
-        <header>
-          <h2 class="h2 article-title">Sports</h2>
-        </header>
-
-        <section class="projects">
-
-          <ul class="filter-list">
-
-            <li class="filter-item">
-              <button class="active" data-filter-btn>All</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Football</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Badminton</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Cycling</button>
-            </li>
-
-          </ul>
-
-          <div class="filter-select-box">
-
-            <button class="filter-select" data-select>
-
-              <div class="select-value" data-selecct-value>Select category</div>
-
-              <div class="select-icon">
-                <ion-icon name="chevron-down"></ion-icon>
-              </div>
-
-            </button>
-
-            <ul class="select-list">
-
-              <li class="select-item">
-                <button data-select-item>All</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Football</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Badminton</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Cycling</button>
-              </li>
-
-            </ul>
-
-          </div>
-
-          <ul class="project-list">
-
-            <li class="project-item  active" data-filter-item data-category="cycling">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/cycle1.jpg" alt="finance" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Cycling</h3>
-
-                <p class="project-category">Finland</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="cycling">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/cycle2.JPG" alt="orizon" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Nature</h3>
-
-                <p class="project-category">South Korea</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="football">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/football1.jpg" alt="fundo" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">K5 League, South Korea</h3>
-
-                <p class="project-category">Football</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="badminton">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/badminton1.jpg" alt="brawlhalla" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Runner Up</h3>
-
-                <p class="project-category">Badminton, Finland</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="badminton">
-              <a href="https://www.instagram.com/p/CyK4oscNjfn/?img_index=1", target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/Mahti.png" alt="brawlhalla" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">University Badminton Tournament 2K23</h3>
-
-                <p class="project-category">Badminton, Finland</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="football">
-              <a href="https://www.kfa.or.kr/competition/competition.php?act=k567" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/football2.jpg" alt="dsm." loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Korea Football Association (KFA) Membership</h3>
-
-                <p class="project-category">South Korea</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="football">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/football4.jpg" alt="metaspark" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Won Inter Departmental Trophy</h3>
-
-                <p class="project-category">Tampere University, Finland</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="football">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/Asian_cup.jpg" alt="metaspark" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Won Asian Cup Trophy</h3>
-
-                <p class="project-category">Tampere, Finland</p>
-                <p class="project-category">August, 2023</p>
-
-              </a>
-            </li>
-            <li class="project-item  active" data-filter-item data-category="football">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/Pak_team.jpg" alt="metaspark" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Pakistan Football Team</h3>
-
-                <p class="project-category">Asian Cup, Finland</p>
-                <p class="project-category">August, 2023</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="football">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/Nepal_team.JPG" alt="metaspark" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Nepal Football Team</h3>
-
-                <p class="project-category">Asian Cup, Finland</p>
-                <p class="project-category">August, 2023</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="football">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/Vitnam_team.JPG" alt="metaspark" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Vietnam Football Team</h3>
-
-                <p class="project-category">Asian Cup, Finland</p>
-                <p class="project-category">August, 2023</p>
-
-              </a>
-            </li>
-
-
-            
-
-            <!--<li class="project-item  active" data-filter-item data-category="cycling">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-7.png" alt="summary" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Summary</h3>
-
-                <p class="project-category">Cycling</p>
-
-              </a>
-            </li>-->
-
-            <li class="project-item  active" data-filter-item data-category="badminton">
-              <a href="https://sites.tuni.fi/sportuni/" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/badminton2.jpeg" alt="task manager" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">SportsUni</h3>
-
-                <p class="project-category">TAU, Finland</p>
-
-              </a>
-            </li>
-            
-            <li class="project-item  active" data-filter-item data-category="badminton">
-              <a href="https://badmintonfinland.tournamentsoftware.com/player-profile/de876617-4d68-4502-b18b-0e2e1efb1749" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/bad prof.jpg" alt="task manager" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Badminton Profile (Ranking 210)</h3>
-
-                <p class="project-category">Participated in national and may other tournaments, Finland</p>
-                <!--<p class="project-category">Feburary, 2023</p>-->
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="badminton">
-              <a href="https://www.akateeminenmahti.fi/sulkapallo/" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/badminton3.png" alt="task manager" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Mahti Badminton Club</h3>
-
-                <p class="project-category">Finland</p>
-
-              </a>
-            </li>
-
-            <!--<li class="project-item  active" data-filter-item data-category="cycling">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-9.png" alt="arrival" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Arrival</h3>
-
-                <p class="project-category">Cycling</p>
-
-              </a>
-            </li>-->
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-      <!--
-        - #CONTACT
-      -->
-      
-      <article class="contact" data-page="contact">
-        <section class="contact-form">
-          <header>
-            <h2 class="h2 article-title">Contact</h2>
-          </header>
-  
-
-          <div class="sidebar-info_more">
-  
-            <div class="separator"></div>
-    
-            <ul class="contacts-list">
-    
-              <li class="contact-item">
-    
-                <div class="icon-box">
-                  <ion-icon name="mail-outline"></ion-icon>
-                </div>
-    
-                <div class="contact-info">
-                  <p class="contact-title">Email</p>
-    
-                  <a href="mailto:richard@example.com" class="contact-link">shahidabbassi002@gmail.com</a>
-                </div>
-    
-              </li>
-    
-              <li class="contact-item">
-    
-                <div class="icon-box">
-                  <ion-icon name="phone-portrait-outline"></ion-icon>
-                </div>
-    
-                <div class="contact-info">
-                  <p class="contact-title">Phone</p>
-    
-                  <a href="tel:+12133522795" class="contact-link"> +358 50-572-1404</a>
-                </div>
-    
-              </li>
-  
-              <li class="contact-item">
-    
-                <div class="icon-box">
-                  <ion-icon name="phone-portrait-outline"></ion-icon>
-                </div>
-    
-                <div class="contact-info">
-                  <p class="contact-title">WhatsApp</p>
-    
-                  <a href="tel:+12133522795" class="contact-link">+358-46-845-9582</a>
-                </div>
-    
-              </li>
-    
-              <!--<li class="contact-item">
-    
-                <div class="icon-box">
-                  <ion-icon name="calendar-outline"></ion-icon>
-                </div>
-    
-                <div class="contact-info">
-                  <p class="contact-title">Birthday</p>
-    
-                  <time datetime="1982-06-23">June 23, 1982</time>
-                </div>
-    
-              </li>-->
-    
-              <li class="contact-item">
-    
-                <div class="icon-box">
-                  <ion-icon name="location-outline"></ion-icon>
-                </div>
-    
-                <div class="contact-info">
-                  <p class="contact-title">Location</p>
-    
-                  <address>Jämeräntaival 11 G, 02150, Espoo, Finland</address>
-                </div>
-    
-              </li>
-    
-            </ul>
-    
-          </div>
-          
-        </section>
-      
-  
-        <!--<section class="mapbox" data-mapbox>
-          <figure>
-            <iframe
-              src="https://www.google.com/maps/place/Tuulanhovi/@61.4547243,23.8492204,17z/data=!3m1!4b1!4m6!3m5!1s0x468edfbb1ad66dd7:0xe263eb31b4e130dd!8m2!3d61.4547218!4d23.8518007!16s%2Fg%2F11bbwnldnv?entry=ttu"
-              width="400" height="300" loading="lazy"></iframe>
-          </figure>
-        </section>
-
-        <section class="contact-form">
-
-          <h3 class="h3 form-title">Contact Form</h3>
-
-          <form action="#" class="form" data-form>
-
-            <div class="input-wrapper">
-              <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
-
-              <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
-            </div>
-
-            <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
-
-            <button class="form-btn" type="submit" disabled data-form-btn>
-              <ion-icon name="paper-plane"></ion-icon>
-              <span>Send Message</span>
-            </button>
-
-          </form>
-
-        </section>-->
-
-      </article>
-
-    </div>
+        </div>
+      </div>
+    </section>
 
   </main>
 
+  <footer>Made with ☕ in Espoo · © <span id="y">2026</span> Shahid Abbas</footer>
 
-
-
-
-
-  <!--
-    - custom js link
-  -->
-  <script src="./assets/js/script.js"></script>
-
-  <!--
-    - ionicon link
-  -->
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    const nav = document.querySelector('.nav');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const closeMenu = () => {
+      nav.classList.remove('menu-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open navigation menu');
+    };
+    menuToggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('menu-open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    });
+    nav.querySelectorAll('ul a').forEach(link => link.addEventListener('click', closeMenu));
+    const btns = document.querySelectorAll('[data-filter]');
+    const items = document.querySelectorAll('.gallery li');
+    btns.forEach(b => b.addEventListener('click', () => {
+      const f = b.dataset.filter;
+      btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+      items.forEach(i => i.hidden = !(f === 'all' || i.dataset.cat === f));
+    }));
+  </script>
 </body>
-
 </html>
